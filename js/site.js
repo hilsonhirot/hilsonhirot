@@ -96,8 +96,8 @@ const SITE = {
       title: "Three",
       summary: "Three.com.hk<br>Website Revamp: UIUX design <br>live link: <a href=\"https://www.three.com.hk/tc/home.html\" target=\"_blank\" rel=\"noopener noreferrer\">Three.com.hk</a><br><br><br>Website: UI design, Responsive HTML page<br>live link: <a href=\"https://web.three.com.hk/3selectinfo/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">至你賞</a>",
       skills: ["Figma", "Cursor", "Adobe Photoshop", "Illustrator"],
-      lead: 3,
-      images: ["images/three-cover.jpg", "images/three-2.jpg", "images/three-3.jpg", "images/three-4.jpg", "images/three-5.jpg"],
+      lead: 2,
+      images: ["images/three-cover.jpg", "images/three-2.jpg", "images/three-4.jpg", "images/three-5.jpg"],
       sections: [
         {
           images: [
