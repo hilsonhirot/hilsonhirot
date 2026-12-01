@@ -262,10 +262,18 @@ img {
   line-height: 1.1;
 }
 
-.case-kicker {
+.case-kicker,
+.case-break {
   grid-column: 1 / -1;
+}
+
+.case-kicker {
   margin: 0;
   font: inherit;
+}
+
+.case-break {
+  height: 0;
 }
 
 .gallery {

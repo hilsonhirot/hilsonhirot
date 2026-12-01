@@ -36,11 +36,12 @@
     return items.map((item) => `<li>${item}</li>`).join("");
   }
 
-  function tile(project, src, index, caseView) {
-    const label = index === 0 ? project.title : "";
+  function tile(project, src, index, caseView, caption) {
+    const label = caption || (index === 0 ? project.title : "");
+    const alt = caption ? `${project.title}, ${caption}` : `${project.title}, image ${index + 1}`;
     return `<a class="tile${caseView ? " is-case" : ""}" data-project="${project.slug}" href="#/work/${project.slug}">
       <span class="tile-label"><span>${label}</span><span class="tile-index">${index + 1}</span></span>
-      <span class="frame"><img src="${src}" alt="${project.title}, image ${index + 1}"></span>
+      <span class="frame"><img src="${src}" alt="${alt}"></span>
     </a>`;
   }
 
@@ -101,11 +102,18 @@
   function renderProject(slug) {
     const project = projectBySlug(slug);
     let index = 0;
-    const tilesFor = (sources) => sources.map((src) => tile(project, src, index++, true)).join("");
-    const cover = tilesFor(project.images);
-    const groups = (project.sections || []).map((section) => {
-      return `<h2 class="case-kicker">${section.title}</h2>${tilesFor(section.images)}`;
+    const tilesFor = (sources) => sources.map((item) => {
+      const src = typeof item === "string" ? item : item.src;
+      const caption = typeof item === "string" ? "" : item.caption;
+      return tile(project, src, index++, true, caption);
     }).join("");
+    const leadCount = project.lead == null ? project.images.length : project.lead;
+    const lead = tilesFor(project.images.slice(0, leadCount));
+    const groups = (project.sections || []).map((section) => {
+      const heading = section.title ? `<h2 class="case-kicker">${section.title}</h2>` : `<span class="case-break"></span>`;
+      return `${heading}${tilesFor(section.images)}`;
+    }).join("");
+    const rest = tilesFor(project.images.slice(leadCount));
     const skills = (project.skills || []).map((skill) => `<li>${skill}</li>`).join("");
     const tags = skills ? `<ul class="skill-tags" aria-label="Skills">${skills}</ul>` : "";
     return `<section class="stage">
@@ -113,7 +121,7 @@
         <p class="case-note">${project.summary}</p>
         ${tags}
       </div>
-      <div class="cols work-grid">${cover}${groups}</div>
+      <div class="cols work-grid">${lead}${groups}${rest}</div>
     </section>${footer()}`;
   }
 
