@@ -263,8 +263,21 @@ img {
 }
 
 .case-kicker,
-.case-break {
+.case-break,
+.case-compare {
   grid-column: 1 / -1;
+}
+
+.case-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+.case-compare .tile.is-case {
+  grid-column: auto;
+  min-width: 0;
 }
 
 .case-kicker {

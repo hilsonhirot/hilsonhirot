@@ -94,7 +94,8 @@
     }
 
     const tiles = SITE.projects.map((project) => {
-      return project.images.map((src, index) => tile(project, src, index, false)).join("");
+      const sources = project.images.slice(0, project.gridCount || project.images.length);
+      return sources.map((src, index) => tile(project, src, index, false)).join("");
     }).join("");
     return `<section class="stage"><div class="cols work-grid">${tiles}</div></section>${footer()}`;
   }
@@ -110,8 +111,10 @@
     const leadCount = project.lead == null ? project.images.length : project.lead;
     const lead = tilesFor(project.images.slice(0, leadCount));
     const groups = (project.sections || []).map((section) => {
-      const heading = section.title ? `<h2 class="case-kicker">${section.title}</h2>` : `<span class="case-break"></span>`;
-      return `${heading}${tilesFor(section.images)}`;
+      const tiles = tilesFor(section.images);
+      if (section.layout === "pair") return `<div class="case-compare">${tiles}</div>`;
+      const heading = section.title ? `<h2 class="case-kicker">${section.title}</h2>` : "";
+      return `${heading}${tiles}`;
     }).join("");
     const rest = tilesFor(project.images.slice(leadCount));
     const skills = (project.skills || []).map((skill) => `<li>${skill}</li>`).join("");

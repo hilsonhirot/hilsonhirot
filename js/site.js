@@ -93,16 +93,18 @@ const SITE = {
     },
     {
       slug: "atelier",
-      title: "Three",
+      title: "3HK revamp",
       summary: "Three.com.hk<br>Website Revamp: UIUX design <br>live link: <a href=\"https://www.three.com.hk/tc/home.html\" target=\"_blank\" rel=\"noopener noreferrer\">Three.com.hk</a><br><br><br>Website: UI design, Responsive HTML page<br>live link: <a href=\"https://web.three.com.hk/3selectinfo/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">至你賞</a>",
       skills: ["Figma", "Cursor", "Adobe Photoshop", "Illustrator"],
       lead: 2,
-      images: ["images/three-cover.jpg", "images/three-2.jpg", "images/three-4.jpg", "images/three-5.jpg"],
+      gridCount: 2,
+      images: ["images/three-cover-2.jpg", "images/three-2.jpg", "images/three-4.jpg", "images/three-5.jpg"],
       sections: [
         {
+          layout: "pair",
           images: [
             { src: "images/three-before.jpg", caption: "Before revamp" },
-            { src: "images/three-existing.jpg", caption: "Existing UI" }
+            { src: "images/three-existing.jpg", caption: "After revamp" }
           ]
         }
       ]
