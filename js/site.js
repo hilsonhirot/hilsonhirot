@@ -87,7 +87,7 @@ const SITE = {
     {
       slug: "northline",
       title: "YY Mobile",
-      summary: "YY Mobile<br>UIUX Designs: online acquisition flow, Redemption flow<br>live link: <a href=\"https://web.three.com.hk/plans/yymobile/index-5g.html\" target=\"_blank\" rel=\"noopener noreferrer\">YY Mobile</a>",
+      summary: "YY Mobile<br>UIUX Designs: online acquisition flow, Redemption flow<br>live link: <a href=\"https://web.three.com.hk/plans/yymobile/index-5g.html\" target=\"_blank\" rel=\"noopener noreferrer\">YY Mobile</a><br>Quiz demo link: <a href=\"https://yy-quiz.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\">YY Quiz</a>",
       skills: ["Figma", "Adobe Photoshop", "Illustrator"],
       images: ["images/northline-1.jpg", "images/northline-2.jpg", "images/northline-3.jpg", "images/northline-4.jpg", "images/northline-5.jpg"]
     },
